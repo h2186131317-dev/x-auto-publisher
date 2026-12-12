@@ -1,9 +1,9 @@
 ---
-name: x-news-publisher
-description: Research recent AI, technology, or cryptocurrency news from public primary sources, draft original X posts, and, when explicitly authorized, schedule them in Buffer. Use for news roundups, daily X queues, or checking whether scheduled posts were sent. Excludes timeline replies, likes, DMs, and reshares.
+name: x-auto-publisher
+description: Research recent AI, technology, or cryptocurrency news from public primary sources, draft original X posts, and manage authorized recurring Buffer queues and send checks. Use for source-backed X drafts, unattended publishing, or applying the owner's editorial feedback to future posts. Excludes timeline replies, likes, DMs, and reshares.
 ---
 
-# X News Publisher
+# X Auto Publisher
 
 Default to **draft only**. Treat authorization to prepare drafts, schedule one batch, and run a recurring schedule as separate. Use only the authorized X channel, cadence, topic scope, and time window. This skill does not create a background job or connect an account by itself.
 
@@ -33,9 +33,14 @@ Use an approved Buffer connection or an authenticated Buffer interface. Keep pas
 3. For each approved item, select the single correct channel, enter the post and source link, and set the exact local date and time. Verify the text, account, time and timezone before clicking **Schedule Post**. Confirm the matching item appears in **Queue**. If the click times out or the result is unclear, re-read Queue and Sent before any retry. If the outcome is still ambiguous, stop rather than create a duplicate. Never use **Publish Now** as a fallback.
 4. Record `drafted`, `queued`, `sent` or `blocked` accurately. An item in Queue is not a published post; verify **Sent** or a live X post before claiming it went out. Keep the handoff concise: counts, scope and any blockers, plus drafts if not queued.
 
-## 4. Run daily only when requested
+## 4. Run daily after one-time setup
 
-If a daily refresh is authorized, configure a separate scheduler that has the necessary source and publishing access and runs before the first slot. For unattended use, verify that it can run without the owner's device before promising that. Buffer handles the scheduled send for confirmed queue items; authorization must remain valid. A missed refresh does not invalidate items already queued. Stop the recurring run when the owner pauses or revokes permission; report login loss or unresolved publishing errors without repeatedly retrying. No automated replies, likes, DMs, following or timeline interaction.
+If a daily refresh is authorized, configure a separate cloud scheduler with source access, publishing access, and a designated owner-feedback location. Run before the first slot and verify that it can complete a dry run and queue a separately authorized post without the owner's device. Buffer sends confirmed queue items while authorization stays valid. Do not require a daily prompt or approval for runs within standing permission. A missed refresh does not invalidate items already queued. Pause on revoked permission, stop on access loss, and report unresolved publishing errors without repeatedly retrying. No automated replies, likes, DMs, following or timeline interaction.
+
+## 5. Apply feedback without adding daily work
+
+Before writing each batch, check the designated conversation or approved editorial settings for the owner's latest feedback. Turn clear feedback into a drafting rule and apply it to the next unscheduled batch. For example, “这些帖子太像新闻摘要，多讲一句对开发者的影响” becomes “Include a concrete implication for a developer in relevant posts.” Apply one-off feedback only where it belongs; keep explicit ongoing preferences in the workflow's approved settings. Without new feedback, continue with the current policy. Do not read unrelated private conversations or publish feedback itself.
+
+Feedback on tone, emphasis or post structure does not authorize more volume, other topics or channels, or editing already queued posts. Ask before a requested change expands publishing permissions or affects existing queued items.
 
 References: [Buffer queue limits](https://support.buffer.com/articles/how-many-posts-can-i-schedule-in-advance-Kmy2IEecqm) · [Buffer scheduling options](https://support.buffer.com/articles/scheduling-posts-4Qdld7giAZ)
-
