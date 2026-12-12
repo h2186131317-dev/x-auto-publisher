@@ -9,6 +9,16 @@
 - [SKILL.md](SKILL.md) · reusable workflow
 - [Portfolio case study](PORTFOLIO-CASE.md) · what was run, what was verified, and what is still unmeasured
 
+## Where it runs / 在哪里运行
+
+| Path | Requirements and status |
+| --- | --- |
+| **ChatGPT Dot** | **已实测 / Tested.** 本案例用 Dot 的云端定时任务和已登录的云浏览器操作 Buffer，由 Buffer 向 X 发帖。The pilot used Dot for scheduled research, drafting and queue updates, and Buffer for delivery. |
+| **Similar personal agents, e.g. [Meta Muse](https://ai.meta.com/muse/)** | **未实测 / Not tested.** 只有在所用版本能后台定时运行、查公开资料、读取你的反馈，并且能在授权下操作 Buffer 时，才适合这套流程。Check these capabilities in your account; a cloud browser alone does not guarantee unattended publishing or native Skill import. |
+| **Self-deploy / 自部署** | **参考方案 / Not shipped or tested here.** 不用 Dot 或 Muse，也可以用 [Cloudflare Workers Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/)（或其他云端定时服务）＋公开资讯源或搜索 API＋AI 模型 API＋[Buffer 排程 API](https://developers.buffer.com/guides/posts-and-scheduling.html)。Build and deploy code that ties them together, checks the queue for duplicates, reads editorial feedback, and handles errors. This repo does not include that code. |
+
+普通聊天 AI 可以用这个 Skill 来写草稿；如果不支持后台定时和授权发帖，就不会自动补队列。自部署时把 API 密钥放在部署平台的密钥设置里，不要写进 SKILL、公开仓库或上传包。
+
 ## Try it
 
 Use the `x-auto-publisher` folder in any agent that supports the [Agent Skills format](https://agentskills.io/specification), following that client's installation instructions. If your client does not support skills, use the instructions in `SKILL.md` as a playbook.

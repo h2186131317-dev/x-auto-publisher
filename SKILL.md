@@ -7,6 +7,10 @@ description: Research recent AI, technology, or cryptocurrency news from public 
 
 Default to **draft only**. Treat authorization to prepare drafts, schedule one batch, and run a recurring schedule as separate. Use only the authorized X channel, cadence, topic scope, and time window. This skill does not create a background job or connect an account by itself.
 
+## Runtime requirements
+
+Use ChatGPT Dot's cloud schedule and authorized browser session for the tested workflow. On Meta Muse or another personal agent, verify background scheduling, access to public sources and the owner's feedback, and authorized Buffer access before enabling autopilot; these alternatives are not tested here. If using a self-hosted runtime, implement the same steps in a cloud job (for example, Cloudflare Workers Cron Triggers) with public news sources, a model API and the Buffer scheduling API. Do not assume this Markdown file installs a scheduler or contains a deployable program. Store API keys only in the host's secret store, not in the Skill, source repository or exported package. Without the required access, return drafts.
+
 ## 1. Set the run parameters
 
 Use the user's existing settings before asking. Resolve the channel, language, scheduling timezone, daily target, and future posting slots. In draft mode, a missing channel or timezone is not a blocker unless the user asked for exact times. Before changing a queue, verify the channel and its displayed timezone against the requested target.

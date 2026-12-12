@@ -8,7 +8,7 @@
 
 **我的角色。** 我负责确定题材、发帖节奏和文风，并根据成稿反馈调整标准。我把原本偏薄的资讯摘要，改成每条都要回答「发生了什么、哪一个细节重要、这对读者有什么影响」。AI 助手负责搜集公开资料、核对一手来源、写稿和排程；Buffer 负责在设定时间发送。
 
-**怎么做。** 一次连接 Buffer 与 X，设好题材、上限、时间和云端定时任务。之后不必每天开电脑、确认或补队列；连接失效时才需要重新授权。每天 07:30（马来西亚时间）自动刷新，先看已发和待发，再把新选题放入当天剩余时段。目标是每天最多 10 条，但宁缺毋滥。Buffer 免费版的 10 条是**每个频道同时待发的容量**，所以每天检查队列再补位。排程后确认进入队列，之后再对照已发送记录。整个流程不用邮箱内容，也不涉及自动评论。
+**怎么做。** 我用 ChatGPT Dot 的云端定时任务和浏览器跑通了这套流程，让 Buffer 负责实际发帖。一次连接 Buffer 与 X，设好题材、上限、时间和云端定时任务。之后不必每天开电脑、确认或补队列；连接失效时才需要重新授权。每天 07:30（马来西亚时间）自动刷新，先看已发和待发，再把新选题放入当天剩余时段。目标是每天最多 10 条，但宁缺毋滥。Buffer 免费版的 10 条是**每个频道同时待发的容量**，所以每天检查队列再补位。排程后确认进入队列，之后再对照已发送记录。整个流程不用邮箱内容，也不涉及自动评论。
 
 **怎么改进。** 反馈不是发布前的必经步骤。我可以偶尔看主页，再告诉 AI 哪些内容要更深入、哪里可以加一点表情。AI 把反馈变成下一轮的写稿规则；没有新反馈就按现有标准继续。这个过程调整的是选题和文案，不是重新训练模型。
 
@@ -26,7 +26,7 @@
 
 **My role.** I set the editorial scope, publishing cadence, and quality bar. After reviewing the early copy, I asked for each post to explain what changed, identify a concrete detail, and say why it mattered. The AI assistant researched public primary sources, drafted posts, and managed the queue; Buffer handled scheduled delivery.
 
-**Design.** After one-time account connection and authorization, a cloud scheduler refreshes the queue before the first daily slot. The owner does not need to keep a laptop on, approve each post, or refill the queue by hand. If access expires, the workflow stops and asks for a reconnect. Compare new stories against existing posts, skip stale or thin stories, and ration Buffer's 10 pending slots by checking what is already queued or sent. Verify scheduled and sent as separate states. The workflow uses no private inbox content and does not automate engagement.
+**Design.** The pilot ran on ChatGPT Dot's cloud scheduler and browser, with Buffer handling delivery. After one-time account connection and authorization, Dot refreshes the queue before the first daily slot. The owner does not need to keep a laptop on, approve each post, or refill the queue by hand. If access expires, the workflow stops and asks for a reconnect. Compare new stories against existing posts, skip stale or thin stories, and ration Buffer's 10 pending slots by checking what is already queued or sent. Verify scheduled and sent as separate states. The workflow uses no private inbox content and does not automate engagement.
 
 **Feedback loop.** The owner can review the timeline whenever they like and tell the assistant what to change. The next batch applies that feedback to story selection or copy, such as adding a practical takeaway or using emojis sparingly. With no new feedback, the current editorial policy stays in effect.
 
