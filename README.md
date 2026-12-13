@@ -6,6 +6,8 @@
 
 **Set up once. Publish on autopilot. Steer it with feedback.** After the owner connects Buffer to X, sets an editorial policy, and enables an authorized cloud schedule, the agent handles daily research, verification, drafting, queueing, and send checks. Feedback is optional and shapes future runs. An expired connection may require the owner to reconnect.
 
+**平台范围 / Platform coverage:** 目前已实测 X；同一套找资讯、选题、写稿和排程流程，也可适配 Buffer 的 Threads、LinkedIn、Bluesky 等渠道。[查看平台范围](#platform-coverage--平台范围)。 The end-to-end workflow was tested on X; it can be adapted to other Buffer channels such as Threads, LinkedIn, and Bluesky.
+
 - [SKILL.md](SKILL.md) · reusable workflow
 - [Portfolio case study](PORTFOLIO-CASE.md) · what was run, what was verified, and what is still unmeasured
 
@@ -18,6 +20,25 @@
 | **Self-deploy / 自部署** | **参考方案 / Not shipped or tested here.** 不用 Dot 或 Muse，也可以用 [Cloudflare Workers Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/)（或其他云端定时服务）＋公开资讯源或搜索 API＋AI 模型 API＋[Buffer 排程 API](https://developers.buffer.com/guides/posts-and-scheduling.html)。Build and deploy code that ties them together, checks the queue for duplicates, reads editorial feedback, and handles errors. This repo does not include that code. |
 
 普通聊天 AI 可以用这个 Skill 来写草稿；如果不支持后台定时和授权发帖，就不会自动补队列。自部署时把 API 密钥放在部署平台的密钥设置里，不要写进 SKILL、公开仓库或上传包。
+
+## Platform coverage / 平台范围
+
+**已实测 / Tested: X (Twitter).** 这个仓库只实测了 X 的完整流程：AI 搜集公开资讯、选题与写稿，再通过 Buffer 排程并核对发送结果。The end-to-end workflow has been tested on X only.
+
+**可改造 / Adaptable, not tested here.** 下面是 Buffer 的渠道能力，不是本 Skill 已验证的发布范围。增加渠道时，需要按平台调整文案、素材和格式，单独连接并授权账号，再实测排程和发布回执。Connecting a channel does not make this Skill publish to it automatically.
+
+| Buffer channel / 渠道 | Publishing mode / 发布方式 |
+| --- | --- |
+| **Threads, LinkedIn (profiles and pages), Bluesky, Mastodon, Facebook Pages** | 可自动排文字帖，最适合改造现有流程。Scheduled text publishing is available; adapt length, tone, and posting cadence for each channel. |
+| **Substack Notes** | 可自动排 Notes 短帖，不支持 Substack 长文或 Newsletter。Buffer publishes Notes, not full posts or newsletter issues. |
+| **Instagram** | 商业或创作者账号可自动发布受支持的内容；**个人账号只能接收提醒，必须手动发布**。Professional accounts can auto-publish supported formats; personal accounts require a manual publish step after a reminder. |
+| **TikTok, YouTube Shorts, Pinterest** | 可排符合各平台要求的内容；TikTok 用视频或图片，YouTube 仅 Shorts，Pinterest 需图片或视频。These are media workflows, not drop-in destinations for plain-text X posts. |
+| **Facebook Groups** | 只能提醒，不能无人值守自动发。Reminder-only; someone must finish the post manually. |
+| **Google Business Profile, Buffer Start Page** | 可管理商家更新或链接主页，不是同一种社媒快讯渠道。Business updates and link-in-bio page content are separate use cases. |
+
+建议先适配 **Threads**，再考虑 **LinkedIn**：前者适合短快讯，后者适合低频精选并补充行业背景。Threads is the closest fit for news briefs; LinkedIn is better suited to fewer, more contextual posts.
+
+See Buffer’s [official channel list](https://support.buffer.com/en-us/articles/supported-channels-LM3P7Y4zsp) and [API coverage](https://support.buffer.com/en-us/articles/using-buffers-api-GtIYIQilz5) before adapting. The Buffer web app and API do not necessarily support the same channels or post formats.
 
 ## Try it
 
